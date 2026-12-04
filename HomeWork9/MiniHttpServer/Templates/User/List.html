@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список пользователей</title>
+</head>
+<body>
+<h1>Список пользователей из базы</h1>
+
+<ul>
+    $foreach(var user in users)
+    <li>
+        <strong>${user.Name}</strong> (${user.Age} лет) — ${user.Email}
+        <a href="/user/get?id=${user.Id}">Подробнее</a>
+    </li>
+    $endfor
+</ul>
+</body>
+</html>
