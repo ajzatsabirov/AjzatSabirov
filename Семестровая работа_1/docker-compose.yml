@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: onepiece_cards
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Quartzz365_/
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d onepiece_cards"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_CONNECTION_STRING: "Host=db;Port=5432;Database=onepiece_cards;Username=postgres;Password=Quartzz365_/"
+      SERVER_HOST: 0.0.0.0
+    ports:
+      - "8888:8888"
+
+volumes:
+  pgdata:

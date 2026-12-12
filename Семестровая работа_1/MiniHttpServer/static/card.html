@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <base href="/connection/">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ONE PIECE CARD GAME</title>
+</head>
+<body>
+<header class="headerCol">
+    <div class="headerColInner">
+        <h1 class="logo">
+            <a href="#">
+                <img src="images/common/logo_op.png" alt="ONE PIECE CARD GAME">
+            </a>
+        </h1>
+        <nav class="gnaviCol">
+            <ul class="navList">
+                <li class="navListItem">
+                    <button class="navLink js-buttonMenu">
+                        <img src="images/common/gnav/ico_beginners.png" alt="" class="navIcon">
+                        <span>Посетители, приехавшие впервые</span>
+                        <span class="navArrow">▼</span>
+                    </button>
+                </li>
+                <li class="navListItem">
+                    <button class="navLink js-buttonMenu">
+                        <img src="images/common/gnav/ico_rules.png" alt="" class="navIcon">
+                        <span>Правило</span>
+                        <span class="navArrow">▼</span>
+                    </button>
+                </li>
+                <li class="navListItem">
+                    <a href="#" class="navLink">
+                        <img src="images/common/gnav/ico_qa.png" alt="" class="navIcon">
+                        <span>Вопросы и ответы</span>
+                    </a>
+                </li>
+                <li class="navListItem">
+                    <a href="#" class="navLink">
+                        <img src="images/common/gnav/ico_news.png" alt="" class="navIcon">
+                        <span>Новости</span>
+                    </a>
+                </li>
+                <li class="navListItem">
+                    <button class="navLink js-buttonMenu">
+                        <img src="images/common/gnav/ico_products.png" alt="" class="navIcon">
+                        <span>Правило</span>
+                        <span class="navArrow">▼</span>
+                    </button>
+                </li>
+                <li class="navListItem">
+                    <a href="#" class="navLink">
+                        <img src="images/common/gnav/ico_events.png" alt="" class="navIcon">
+                        <span>Событие</span>
+                    </a>
+                </li>
+                <li class="navListItem">
+                    <button class="navLink js-buttonMenu">
+                        <img src="images/common/gnav/ico_cardlist.png" alt="" class="navIcon">
+                        <span>Карта</span>
+                        <span class="navArrow">▼</span>
+                    </button>
+                </li>
+                <li class="navListItem">
+                    <a href="#" class="navLink">
+                        <img src="images/common/gnav/ico_storelist.png" alt="" class="navIcon">
+                        <span>Магазин</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="headerTools">
+            <form class="searchForm" action="#" method="GET">
+                <input type="text" name="search" placeholder="Поиск карт" class="searchInput">
+                <button type="submit" class="searchBtn">
+                    <img src="images/common/ico_search.png" alt="Поиск" class="searchIcon">
+                </button>
+            </form>
+
+            <div class="langSocials">
+                <a href="#" class="langSwitch">
+                    <img src="images/common/ico_globe.png" alt="Язык" class="toolIcon">
+                    <span>японский ▼</span>
+                </a>
+                <a href="#" class="socialLink">
+                    <img src="images/common/ico_youtube.png" alt="YouTube" class="toolIcon">
+                </a>
+                <a href="#" class="socialLink">
+                    <img src="images/common/ico_x.png" alt="X" class="toolIcon">
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="mainCol" style="padding-top: 100px; padding-bottom: 60px;">
+    <div class="cardDetailWrapper">
+        <div class="cardDetailTop">
+            <div class="cardDetailMeta">
+                <span>${CardNumber}</span> | <span>${RarityName}</span> | <span>${CardType}</span>
+            </div>
+            <h1 class="cardDetailName">${Name}</h1>
+        </div>
+        <div class="cardDetailBody">
+            
+            <div class="cardDetailImage">
+                <img src="${ImageUrl}" alt="${Name}">
+            </div>
+            
+            <div class="cardDetailInfo">
+                
+                <div class="statRow">
+                    <div class="statItem">
+                        $if(Life)
+                        <span class="statLabel">жизнь</span>
+                        <span class="statValue">${Life}</span>
+                        $else
+                        <span class="statLabel">расходы</span>
+                        <span class="statValue">${Cost}</span>
+                        $endif
+                    </div>
+                    <div class="statItem">
+                        $if(AttributeIcon)
+                        <span class="statLabel">атрибут</span>
+                        <span class="statValue">
+                                <img src="${AttributeIcon}" alt="${Attribute}" class="attributeIcon">
+                            </span>
+                        $endif
+                    </div>
+                </div>
+                
+                <div class="statRow">
+                    <div class="statItem">
+                        $if(Power)
+                        <span class="statLabel">Власть</span>
+                        <span class="statValue">${Power}</span>
+                        $endif
+                    </div>
+                    <div class="statItem">
+                        <span class="statLabel">прилавок</span>
+                        <span class="statValue">
+                            $if(Counter)
+                                ${Counter}
+                            $else
+                                -
+                            $endif
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="statRow">
+                    <div class="statItem">
+                        $if(ColorName)
+                        <span class="statLabel">цвет</span>
+                        <span class="statValue">${ColorName}</span>
+                        $endif
+                    </div>
+                    <div class="statItem">
+                        <span class="statLabel">Значок блока</span>
+                        <span class="statValue">
+                            $if(BlockIcon)
+                                ${BlockIcon}
+                            $else
+                                -
+                            $endif
+                        </span>
+                    </div>
+                </div>
+                $if(Traits)
+                
+                <div class="infoBlock">
+                    <h3>Функции</h3>
+                    <p>${Traits}</p>
+                </div>
+                $endif
+                
+                $if(Effect)
+                <div class="infoBlock">
+                    <h3>текст</h3>
+                    <p>${Effect}</p>
+                </div>
+                $endif
+                
+                <div class="purchaseBlock">
+                    <h3>Информация о приобретении</h3>
+                    <p>Дополнительный набор: Сильнейший воин в мире [OP-17]</p>
+
+                    <div class="purchaseButtons">
+                        <button class="blackBtn">Информация о продукте</button>
+                        <a href="/cards/index" class="blackBtn">«Список карточек»</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

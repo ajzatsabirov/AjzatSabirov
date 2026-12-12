@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/connection/">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ONE PIECE CARD GAME</title>
+  </head>
+  <body>
+    <header class="headerCol">
+      <div class="headerColInner">
+        <h1 class="logo">
+          <a href="#">
+            <img src="images/common/logo_op.png" alt="ONE PIECE CARD GAME">
+          </a>
+        </h1>
+        <nav class="gnaviCol">
+          <ul class="navList">
+            <li class="navListItem">
+              <button class="navLink js-buttonMenu">
+                <img src="images/common/gnav/ico_beginners.png" alt="" class="navIcon">
+                <span>Посетители, приехавшие впервые</span>
+                <span class="navArrow">▼</span>
+              </button>
+            </li>
+            <li class="navListItem">
+              <button class="navLink js-buttonMenu">
+                <img src="images/common/gnav/ico_rules.png" alt="" class="navIcon">
+                <span>Правило</span>
+                <span class="navArrow">▼</span>
+              </button>
+            </li>
+            <li class="navListItem">
+              <a href="#" class="navLink">
+                <img src="images/common/gnav/ico_qa.png" alt="" class="navIcon">
+                <span>Вопросы и ответы</span>
+              </a>
+            </li>
+            <li class="navListItem">
+              <a href="#" class="navLink">
+                <img src="images/common/gnav/ico_news.png" alt="" class="navIcon">
+                <span>Новости</span>
+              </a>
+            </li>
+            <li class="navListItem">
+              <button class="navLink js-buttonMenu">
+                <img src="images/common/gnav/ico_products.png" alt="" class="navIcon">
+                <span>Правило</span>
+                <span class="navArrow">▼</span>
+              </button>
+            </li>
+            <li class="navListItem">
+              <a href="#" class="navLink">
+                <img src="images/common/gnav/ico_events.png" alt="" class="navIcon">
+                <span>Событие</span>
+              </a>
+            </li>
+            <li class="navListItem">
+              <button class="navLink js-buttonMenu">
+                <img src="images/common/gnav/ico_cardlist.png" alt="" class="navIcon">
+                <span>Карта</span>
+                <span class="navArrow">▼</span>
+              </button>
+            </li>
+            <li class="navListItem">
+              <a href="#" class="navLink">
+                <img src="images/common/gnav/ico_storelist.png" alt="" class="navIcon">
+                <span>Магазин</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="headerTools">
+          <form class="searchForm" action="#" method="GET">
+            <input type="text" name="search" placeholder="Поиск карт" class="searchInput">
+            <button type="submit" class="searchBtn">
+              <img src="images/common/ico_search.png" alt="Поиск" class="searchIcon">
+            </button>
+          </form>
+
+          <div class="langSocials">
+            <a href="#" class="langSwitch">
+              <img src="images/common/ico_globe.png" alt="Язык" class="toolIcon">
+              <span>японский ▼</span>
+            </a>
+            <a href="#" class="socialLink">
+              <img src="images/common/ico_youtube.png" alt="YouTube" class="toolIcon">
+            </a>
+            <a href="#" class="socialLink">
+              <img src="images/common/ico_x.png" alt="X" class="toolIcon">
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="mainCol">
+      <div class="layoutTop">
+        <h1 class="pageTitle">КАРТЫ <span>Список карточек</span></h1>
+      </div>
+      <article class="articleCol">
+        <div class="contentsWrap">
+          <form class="searchFormMain" id="mainSearchForm" action="#" method="GET">
+            <div class="filterRowTop">
+              <div class="filterGroup">
+                <label>Поиск по названию карты и ключевым словам</label>
+                <input type="text" name="search" placeholder="Пример: Пираты Соломенной Шляпы, Луффи">
+              </div>
+              <div class="filterGroup">
+                <label>Включено</label>
+                <select name="series">
+                  <option>Дополнительный набор: Сильнейший воин в мире [OP-17]</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filterRowBottom">
+              <div class="filterColumn">
+                <div class="filterGroup">
+                  <label>Цвет</label>
+                  <div class="checkBtnCol">
+                    <label class="checkBtn cb-red"><input type="checkbox" name="color" value="red"><span
+                        class="checkmark"></span>красный</label>
+                    <label class="checkBtn cb-green"><input type="checkbox" name="color" value="green"><span
+                        class="checkmark"></span>зеленый</label>
+                    <label class="checkBtn cb-blue"><input type="checkbox" name="color" value="blue"><span
+                        class="checkmark"></span>синий</label>
+                    <label class="checkBtn cb-purple"><input type="checkbox" name="color" value="purple"><span
+                        class="checkmark"></span>Фиолетовый</label>
+                    <label class="checkBtn cb-black"><input type="checkbox" name="color" value="black"><span
+                        class="checkmark"></span>черный</label>
+                    <label class="checkBtn cb-yellow"><input type="checkbox" name="color" value="yellow"><span
+                        class="checkmark"></span>желтый</label>
+                    <label class="checkBtn cb-multi"><input type="checkbox" name="color" value="multi"><span
+                        class="checkmark"></span>многоцветный</label>
+                  </div>
+                </div>
+
+                <div class="filterGroup">
+                  <label>Типы иллюстраций</label>
+                  <div class="checkBtnCol">
+                    <label class="checkBtn"><input type="checkbox" name="illust" value="original"><span
+                        class="checkmark"></span>оригинальное произведение</label>
+                    <label class="checkBtn"><input type="checkbox" name="illust" value="anime"><span
+                        class="checkmark"></span>аниме</label>
+                    <label class="checkBtn"><input type="checkbox" name="illust" value="orig"><span
+                        class="checkmark"></span>оригинал</label>
+                    <label class="checkBtn"><input type="checkbox" name="illust" value="other"><span
+                        class="checkmark"></span>другие</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filterColumn">
+                <div class="filterGroup">
+                  <label>Виды</label>
+                  <div class="checkBtnCol">
+                    <label class="checkBtn"><input type="checkbox" name="type" value="leader"><span
+                        class="checkmark"></span>лидер</label>
+                    <label class="checkBtn"><input type="checkbox" name="type" value="character"><span
+                        class="checkmark"></span>характер</label>
+                    <label class="checkBtn"><input type="checkbox" name="type" value="stage"><span
+                        class="checkmark"></span>этап</label>
+                    <label class="checkBtn"><input type="checkbox" name="type" value="event"><span
+                        class="checkmark"></span>событие</label>
+                  </div>
+                </div>
+
+                <div class="filterGroup">
+                  <label>Редкость</label>
+                  <div class="checkBtnCol">
+                    <label class="checkBtn"><input type="checkbox" name="rarity" value="L"><span
+                        class="checkmark"></span>Л</label>
+                    <label class="checkBtn"><input type="checkbox" name="rarity" value="C"><span
+                        class="checkmark"></span>С</label>
+                    <label class="checkBtn"><input type="checkbox" name="rarity" value="UC"><span
+                        class="checkmark"></span>UC</label>
+                    <label class="checkBtn"><input type="checkbox" name="rarity" value="R"><span
+                        class="checkmark"></span>Р</label>
+                    <label class="checkBtn"><input type="checkbox" name="rarity" value="SR"><span
+                        class="checkmark"></span>СР</label>
+                    <label class="checkBtn"><input type="checkbox" name="rarity" value="SEC"><span
+                        class="checkmark"></span>СЕК</label>
+                    <label class="checkBtn"><input type="checkbox" name="rarity" value="P"><span
+                        class="checkmark"></span>П</label>
+                    <label class="checkBtn"><input type="checkbox" name="rarity" value="SP"><span
+                        class="checkmark"></span>Карта SP</label>
+                    <label class="checkBtn"><input type="checkbox" name="rarity" value="TR"><span
+                        class="checkmark"></span>ТР</label>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="addConditionWrap">
+              <button type="button" class="addConditionBtn">
+                <span class="plus-icon">+</span> Добавить условие
+              </button>
+            </div>
+          </form>
+        </div>
+      </article>
+      <div class="searchBtnWrap">
+        <button type="submit" form="mainSearchForm" class="mainSearchBtn">
+          искать
+          <img src="images/common/ico_search_white.svg" alt="" class="searchIconWhite">
+        </button>
+      </div>
+      <div class="resultHeader">
+        <div class="resultStatus">
+          <button type="reset" class="addConditionBtn">
+            <span class="plus-icon">✕</span> Условие выполнено
+          </button>
+          <span class="resultCount">169 попаданий</span>
+        </div>
+        <div class="pagination">
+          <a href="#" class="pageBtn arrow disabled">
+            <img src="images/common/pager/ico_arrow_left_dis.png" alt="Назад">
+          </a>
+
+          <span class="divider">|</span>
+
+          <a href="#" class="pageBtn active">1</a>
+          <a href="#" class="pageBtn">2</a>
+          <a href="#" class="pageBtn">3</a>
+          <a href="#" class="pageBtn">4</a>
+          <span class="pageDots">...</span>
+          <a href="#" class="pageBtn">9</a>
+
+          <span class="divider">|</span>
+          <a href="#" class="pageBtn arrow">
+            <img src="images/common/pager/ico_arrow_right.png" alt="Вперед">
+          </a>
+        </div>
+      </div>
+      <div class="cardGrid">
+        $foreach(var card in Cards)
+        <a href="cards/details?id=${card.Id}" class="cardItem">
+          <img src="${card.ImageUrl}" alt="${card.Name}">
+        </a>
+        $endfor
+      </div>
+      <div class="pagination" style="margin: 50px auto; width: max-content;">
+        <a href="#" class="pageBtn arrow disabled">
+          <img src="images/common/pager/ico_arrow_left_dis.png" alt="Назад">
+        </a>
+        <span class="divider">|</span>
+
+        <a href="#" class="pageBtn active">1</a>
+        <a href="#" class="pageBtn">2</a>
+        <a href="#" class="pageBtn">3</a>
+        <a href="#" class="pageBtn">4</a>
+        <span class="pageDots">...</span>
+        <a href="#" class="pageBtn">9</a>
+
+        <span class="divider">|</span>
+        <a href="#" class="pageBtn arrow">
+          <img src="images/common/pager/ico_arrow_right.png" alt="Вперед">
+        </a>
+      </div>
+      <div class="footerBanners">
+        <div class="bannerWrapper">
+          <a href="#" class="bannerItem">
+            <img src="images/common/footerbnr/bnr_official-shop.jpg" alt="Official Shop">
+          </a>
+          <a href="#" class="bannerItem">
+            <img src="images/common/footerbnr/bnr_teaching-app.jpg" alt="Teaching App">
+          </a>
+          <a href="#" class="bannerItem">
+            <img src="images/common/footerbnr/bnr_metaverselobby.jpg" alt="Metaverse Lobby">
+          </a>
+        </div>
+      </div>
+      <section class="luffyFooter">
+        <img src="images/common/sp/footer_illust_bg.webp" alt="Smoke" class="layer-smoke">
+        <img src="images/common/pc/footer_illust_chara.webp" alt="Luffy" class="layer-chara">
+
+        <img src="images/common/pc/footer_illust_card01.png" alt="Card1" class="layer-card card1">
+        <img src="images/common/pc/footer_illust_card02.png" alt="Card2" class="layer-card card2">
+        <img src="images/common/pc/footer_illust_card03.png" alt="Card3" class="layer-card card3">
+
+        <img src="images/common/pc/footer_illust_txt.webp" alt="Text" class="layer-text">
+        <img src="images/common/pc/footer_illust_logo.webp" alt="Logo" class="layer-logo">
+      </section>
+    </main>
+    <footer class="siteFooter">
+      <div class="footerInner">
+        <div class="footerLogo">
+          <img src="images/common/logo_op_white.png" alt="ONE PIECE CARD GAME">
+        </div>
+        <nav class="footerNav">
+          
+          <div class="footerNavCol">
+            <div class="footerNavTitle">
+              <img src="images/common/gnav/ico_beginners_white.png" alt="Иконка">
+              <span>Посетители,<br>приехавшие впервые</span>
+            </div>
+            <ul class="footerNavList">
+              <li><a href="#">Начнем отсюда</a></li>
+              <li><a href="#">Давайте играть</a></li>
+            </ul>
+          </div>
+          
+          <div class="footerNavCol">
+            <div class="footerNavTitle">
+              <img src="images/common/gnav/ico_rules_white.png" alt="Иконка">
+              <span>правило</span>
+            </div>
+            <ul class="footerNavList">
+              <li><a href="#">Правило</a></li>
+              <li><a href="#">Руководство по<br>игре</a></li>
+            </ul>
+          </div>
+          
+          <div class="footerNavCol">
+            <a href="#" class="footerNavTitle">
+              <img src="images/common/gnav/ico_qa_white.png" alt="Иконка">
+              <span>Вопросы и<br>ответы</span>
+            </a>
+          </div>
+          
+          <div class="footerNavCol">
+            <a href="#" class="footerNavTitle">
+              <img src="images/common/gnav/ico_news_white.png" alt="Иконка">
+              <span>новости</span>
+            </a>
+          </div>
+          
+          <div class="footerNavCol">
+            <div class="footerNavTitle">
+              <img src="images/common/gnav/ico_products_white.png" alt="Иконка">
+              <span>товары</span>
+            </div>
+            <ul class="footerNavList">
+              <li><a href="#">Все товары</a></li>
+              <li><a href="#">Стартовая колода</a></li>
+              <li><a href="#">Бустер-пак</a></li>
+              <li><a href="#">другие</a></li>
+            </ul>
+          </div>
+          
+          <div class="footerNavCol">
+            <a href="#" class="footerNavTitle">
+              <img src="images/common/gnav/ico_events_white.png" alt="Иконка">
+              <span>событие</span>
+            </a>
+          </div>
+          
+          <div class="footerNavCol">
+            <div class="footerNavTitle">
+              <img src="images/common/gnav/ico_cardlist_white.png" alt="Иконка">
+              <span>карта</span>
+            </div>
+            <ul class="footerNavList">
+              <li><a href="#">Поиск карт</a></li>
+              <li><a href="#">Рекомендуемое<br>введение в колоду</a></li>
+            </ul>
+          </div>
+          
+          <div class="footerNavCol">
+            <a href="#" class="footerNavTitle">
+              <img src="images/common/gnav/ico_storelist_white.png" alt="Иконка">
+              <span>магазин</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Блок соцсетей (если ты его сюда вставлял) -->
+      <div class="footerBottom">
+        ...
+      </div>
+      
+      <div class="footerLegal">
+        <div class="footerLegalLinks">
+          <span>©Eiichiro Oda/Shueisha, Toei Animation</span>
+          <a href="#">Рекомендуемой среде</a>
+          <a href="#">расследование</a>
+          <a href="#">Настройки файлов cookie</a>
+          <a href="#">политика конфиденциальности</a>
+          <a href="#">Уведомление о конфиденциальности</a>
+          <a href="#">Глобальный вход</a>
+        </div>
+
+        <div class="footerLegalBottom">
+          <div class="footerLegalText">
+            <p>Несанкционированное использование или воспроизведение любых изображений, текста или данных на этом веб-сайте запрещено.</p>
+            <p>Поскольку продукт все еще находится в стадии разработки, изображения, используемые на этом сайте, могут отличаться от реального продукта.</p>
+            <p>*Apple и логотип Apple являются товарными знаками Apple Inc., зарегистрированными в США и других странах.</p>
+            <p>*Google Play и логотип Google Play являются товарными знаками Google LLC.</p>
+          </div>
+          <div class="footerLegalRight">
+            <div class="footerButtons">
+              <button class="footerBtn langBtn">
+                <img src="images/common/ico_globe_white.png" alt="Глобус">
+                <span>японский</span>
+                <span class="arrowDown">▼</span>
+              </button>
+              <button class="footerBtn recruitBtn">
+                <span>Подбор персонала</span>
+              </button>
+            </div>
+            <div class="footerLogos">
+              <a href="#"><img src="images/common/logo_bcg.png" alt="Bandai Card Games"></a>
+              <a href="#"><img src="images/common/logo_tcg_plus.png" alt="TCG Plus"></a>
+              <a href="#"><img src="images/common/logo_metaverselobby.png" alt="Metaverse Lobby"></a>
+              <a href="#"><img src="images/common/logo_bandai.png" alt="Bandai"></a>
+              <a href="#"><img src="images/common/logo_bandai_namco.png" alt="Bandai Namco"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
