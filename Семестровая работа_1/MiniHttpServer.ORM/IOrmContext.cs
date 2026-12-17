@@ -103,4 +103,107 @@ public interface IOrmContext
         string tableName,
         int id,
         CancellationToken cancellationToken = default);
+        /// <summary>
+    /// Асинхронно получает записи указанной таблицы с фильтрацией
+    /// по поисковому запросу, цветам, типам и редкости.
+    /// </summary>
+    /// <typeparam name="T">
+    /// Тип модели, в который преобразуются записи.
+    /// </typeparam>
+    /// <param name="tableName">
+    /// Имя таблицы базы данных.
+    /// </param>
+    /// <param name="search">
+    /// Поисковый запрос. Если null или пустой — фильтр не применяется.
+    /// </param>
+    /// <param name="colors">
+    /// Массив допустимых цветов. Если null или пустой — фильтр не применяется.
+    /// </param>
+    /// <param name="types">
+    /// Массив допустимых типов карт. Если null или пустой — фильтр не применяется.
+    /// </param>
+    /// <param name="rarities">
+    /// Массив допустимых редкостей. Если null или пустой — фильтр не применяется.
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Токен отмены операции.
+    /// </param>
+    /// <returns>
+    /// Коллекция объектов типа <typeparamref name="T"/>,
+    /// соответствующих заданным фильтрам.
+    /// </returns>
+    Task<IReadOnlyList<T>> GetFilteredAsync<T>(
+        string tableName, string? search, string[]? colors, string[]? types, string[]? rarities,
+        CancellationToken cancellationToken = default)
+        where T : class, new();
+
+    /// <summary>
+    /// Асинхронно получает страницу записей с фильтрацией
+    /// по поисковому запросу, цветам, типам и редкости.
+    /// </summary>
+    /// <typeparam name="T">
+    /// Тип модели, в который преобразуются записи.
+    /// </typeparam>
+    /// <param name="tableName">
+    /// Имя таблицы базы данных.
+    /// </param>
+    /// <param name="search">
+    /// Поисковый запрос. Если null или пустой — фильтр не применяется.
+    /// </param>
+    /// <param name="colors">
+    /// Массив допустимых цветов. Если null или пустой — фильтр не применяется.
+    /// </param>
+    /// <param name="types">
+    /// Массив допустимых типов карт. Если null или пустой — фильтр не применяется.
+    /// </param>
+    /// <param name="rarities">
+    /// Массив допустимых редкостей. Если null или пустой — фильтр не применяется.
+    /// </param>
+    /// <param name="page">
+    /// Номер страницы, начиная с 1.
+    /// </param>
+    /// <param name="pageSize">
+    /// Количество записей на странице.
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Токен отмены операции.
+    /// </param>
+    /// <returns>
+    /// Коллекция объектов типа <typeparamref name="T"/>
+    /// для указанной страницы, соответствующих фильтрам.
+    /// </returns>
+    Task<IReadOnlyList<T>> GetFilteredPagedAsync<T>(
+        string tableName, string? search, string[]? colors, string[]? types, string[]? rarities,
+        int page, int pageSize, CancellationToken cancellationToken = default)
+        where T : class, new();
+
+    /// <summary>
+    /// Асинхронно подсчитывает количество записей с фильтрацией
+    /// по поисковому запросу, цветам, типам и редкости.
+    /// </summary>
+    /// <param name="tableName">
+    /// Имя таблицы базы данных.
+    /// </param>
+    /// <param name="search">
+    /// Поисковый запрос. Если null или пустой — фильтр не применяется.
+    /// </param>
+    /// <param name="colors">
+    /// Массив допустимых цветов. Если null или пустой — фильтр не применяется.
+    /// </param>
+    /// <param name="types">
+    /// Массив допустимых типов карт. Если null или пустой — фильтр не применяется.
+    /// </param>
+    /// <param name="rarities">
+    /// Массив допустимых редкостей. Если null или пустой — фильтр не применяется.
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Токен отмены операции.
+    /// </param>
+    /// <returns>
+    /// Количество записей, соответствующих заданным фильтрам.
+    /// </returns>
+    Task<int> CountFilteredAsync(
+        string tableName, string? search, string[]? colors, string[]? types, string[]? rarities,
+        CancellationToken cancellationToken = default);
+    
 }

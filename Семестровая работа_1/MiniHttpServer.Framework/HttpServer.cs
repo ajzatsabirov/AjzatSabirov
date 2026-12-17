@@ -28,6 +28,7 @@ public class HttpServer
 
             string path = settings.Path.Trim('/');
             string host = settings.Host == "0.0.0.0" ? "+" : settings.Host;
+            string displayHost = settings.Host == "0.0.0.0" ? "127.0.0.1" : settings.Host;
             string prefix = $"http://{host}:{settings.Port}/{path}/";
 
             _listener.Prefixes.Add(prefix);
@@ -35,7 +36,8 @@ public class HttpServer
             _isRunning = true;
 
             Console.WriteLine("Сервер запущен и слушает запросы...");
-            Console.WriteLine($"Откройте в браузере: http://{settings.Host}:{settings.Port}/{path}/cards/index");
+            string url = $"http://{displayHost}:{settings.Port}/{path}/cards/index";
+            Console.WriteLine($"\x1b]8;;{url}\x1b\\Откройте в браузере: {url}\x1b]8;;\x1b\\");
             Console.WriteLine("Введите 'stop' для остановки сервера...");
         }
         catch (Exception ex)

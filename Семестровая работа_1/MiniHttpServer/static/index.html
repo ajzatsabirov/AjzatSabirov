@@ -102,11 +102,11 @@
       </div>
       <article class="articleCol">
         <div class="contentsWrap">
-          <form class="searchFormMain" id="mainSearchForm" action="#" method="GET">
+          <form class="searchFormMain" id="mainSearchForm" action="cards/index" method="GET">
             <div class="filterRowTop">
               <div class="filterGroup">
                 <label>Поиск по названию карты и ключевым словам</label>
-                <input type="text" name="search" placeholder="Пример: Пираты Соломенной Шляпы, Луффи">
+                <input type="text" name="search" placeholder="Пример: Пираты Соломенной Шляпы, Луффи" value="${Search}">
               </div>
               <div class="filterGroup">
                 <label>Включено</label>
@@ -121,34 +121,15 @@
                 <div class="filterGroup">
                   <label>Цвет</label>
                   <div class="checkBtnCol">
-                    <label class="checkBtn cb-red"><input type="checkbox" name="color" value="red"><span
-                        class="checkmark"></span>красный</label>
-                    <label class="checkBtn cb-green"><input type="checkbox" name="color" value="green"><span
-                        class="checkmark"></span>зеленый</label>
-                    <label class="checkBtn cb-blue"><input type="checkbox" name="color" value="blue"><span
-                        class="checkmark"></span>синий</label>
-                    <label class="checkBtn cb-purple"><input type="checkbox" name="color" value="purple"><span
-                        class="checkmark"></span>Фиолетовый</label>
-                    <label class="checkBtn cb-black"><input type="checkbox" name="color" value="black"><span
-                        class="checkmark"></span>черный</label>
-                    <label class="checkBtn cb-yellow"><input type="checkbox" name="color" value="yellow"><span
-                        class="checkmark"></span>желтый</label>
-                    <label class="checkBtn cb-multi"><input type="checkbox" name="color" value="multi"><span
-                        class="checkmark"></span>многоцветный</label>
-                  </div>
-                </div>
-
-                <div class="filterGroup">
-                  <label>Типы иллюстраций</label>
-                  <div class="checkBtnCol">
-                    <label class="checkBtn"><input type="checkbox" name="illust" value="original"><span
-                        class="checkmark"></span>оригинальное произведение</label>
-                    <label class="checkBtn"><input type="checkbox" name="illust" value="anime"><span
-                        class="checkmark"></span>аниме</label>
-                    <label class="checkBtn"><input type="checkbox" name="illust" value="orig"><span
-                        class="checkmark"></span>оригинал</label>
-                    <label class="checkBtn"><input type="checkbox" name="illust" value="other"><span
-                        class="checkmark"></span>другие</label>
+                    <div class="checkBtnCol">
+                      <label class="checkBtn cb-red"><input type="checkbox" name="color" value="Red"><span class="checkmark"></span>красный</label>
+                      <label class="checkBtn cb-green"><input type="checkbox" name="color" value="Green"><span class="checkmark"></span>зеленый</label>
+                      <label class="checkBtn cb-blue"><input type="checkbox" name="color" value="Blue"><span class="checkmark"></span>синий</label>
+                      <label class="checkBtn cb-purple"><input type="checkbox" name="color" value="Purple"><span class="checkmark"></span>Фиолетовый</label>
+                      <label class="checkBtn cb-black"><input type="checkbox" name="color" value="Black"><span class="checkmark"></span>черный</label>
+                      <label class="checkBtn cb-yellow"><input type="checkbox" name="color" value="Yellow"><span class="checkmark"></span>желтый</label>
+                      <label class="checkBtn cb-multi"><input type="checkbox" name="color" value="Multi"><span class="checkmark"></span>многоцветный</label>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -157,14 +138,10 @@
                 <div class="filterGroup">
                   <label>Виды</label>
                   <div class="checkBtnCol">
-                    <label class="checkBtn"><input type="checkbox" name="type" value="leader"><span
-                        class="checkmark"></span>лидер</label>
-                    <label class="checkBtn"><input type="checkbox" name="type" value="character"><span
-                        class="checkmark"></span>характер</label>
-                    <label class="checkBtn"><input type="checkbox" name="type" value="stage"><span
-                        class="checkmark"></span>этап</label>
-                    <label class="checkBtn"><input type="checkbox" name="type" value="event"><span
-                        class="checkmark"></span>событие</label>
+                    <label class="checkBtn"><input type="checkbox" name="type" value="Leader"><span class="checkmark"></span>лидер</label>
+                    <label class="checkBtn"><input type="checkbox" name="type" value="Character"><span class="checkmark"></span>характер</label>
+                    <label class="checkBtn"><input type="checkbox" name="type" value="Stage"><span class="checkmark"></span>этап</label>
+                    <label class="checkBtn"><input type="checkbox" name="type" value="Event"><span class="checkmark"></span>событие</label>
                   </div>
                 </div>
 
@@ -200,6 +177,9 @@
                 <span class="plus-icon">+</span> Добавить условие
               </button>
             </div>
+            <input type="hidden" name="color" id="hiddenColor">
+            <input type="hidden" name="type" id="hiddenType">
+            <input type="hidden" name="rarity" id="hiddenRarity">
           </form>
         </div>
       </article>
@@ -211,29 +191,43 @@
       </div>
       <div class="resultHeader">
         <div class="resultStatus">
-          <button type="reset" class="addConditionBtn">
+          <a href="cards/index" class="addConditionBtn">
             <span class="plus-icon">✕</span> Условие выполнено
-          </button>
-          <span class="resultCount">169 попаданий</span>
+          </a>
+          <span class="resultCount">${TotalCount} попаданий</span>
         </div>
         <div class="pagination">
-          <a href="#" class="pageBtn arrow disabled">
-            <img src="images/common/pager/ico_arrow_left_dis.png" alt="Назад">
+          $if(HasPrev)
+          <a href="${PrevUrl}" class="pageBtn arrow">
+            <img src="images/common/pager/ico_arrow_left.png" alt="Назад">
           </a>
+          $else
+          <span class="pageBtn arrow disabled">
+            <img src="images/common/pager/ico_arrow_left_dis.png" alt="Назад">
+          </span>
+          $endif
 
           <span class="divider">|</span>
 
-          <a href="#" class="pageBtn active">1</a>
-          <a href="#" class="pageBtn">2</a>
-          <a href="#" class="pageBtn">3</a>
-          <a href="#" class="pageBtn">4</a>
-          <span class="pageDots">...</span>
-          <a href="#" class="pageBtn">9</a>
+          $foreach(var p in Pages)
+          $if(p.IsActive)
+          <a href="${p.Url}" class="pageBtn active">${p.Number}</a>
+          $else
+          <a href="${p.Url}" class="pageBtn">${p.Number}</a>
+          $endif
+          $endfor
 
           <span class="divider">|</span>
-          <a href="#" class="pageBtn arrow">
+
+          $if(HasNext)
+          <a href="${NextUrl}" class="pageBtn arrow">
             <img src="images/common/pager/ico_arrow_right.png" alt="Вперед">
           </a>
+          $else
+          <span class="pageBtn arrow disabled">
+            <img src="images/common/pager/ico_arrow_right_dis.png" alt="Вперед">
+          </span>
+          $endif
         </div>
       </div>
       <div class="cardGrid">
@@ -244,22 +238,37 @@
         $endfor
       </div>
       <div class="pagination" style="margin: 50px auto; width: max-content;">
-        <a href="#" class="pageBtn arrow disabled">
-          <img src="images/common/pager/ico_arrow_left_dis.png" alt="Назад">
+        $if(HasPrev)
+        <a href="${PrevUrl}" class="pageBtn arrow">
+          <img src="images/common/pager/ico_arrow_left.png" alt="Назад">
         </a>
-        <span class="divider">|</span>
-
-        <a href="#" class="pageBtn active">1</a>
-        <a href="#" class="pageBtn">2</a>
-        <a href="#" class="pageBtn">3</a>
-        <a href="#" class="pageBtn">4</a>
-        <span class="pageDots">...</span>
-        <a href="#" class="pageBtn">9</a>
+        $else
+        <span class="pageBtn arrow disabled">
+          <img src="images/common/pager/ico_arrow_left_dis.png" alt="Назад">
+        </span>
+        $endif
 
         <span class="divider">|</span>
-        <a href="#" class="pageBtn arrow">
+
+        $foreach(var p in Pages)
+        $if(p.IsActive)
+        <a href="${p.Url}" class="pageBtn active">${p.Number}</a>
+        $else
+        <a href="${p.Url}" class="pageBtn">${p.Number}</a>
+        $endif
+        $endfor
+
+        <span class="divider">|</span>
+
+        $if(HasNext)
+        <a href="${NextUrl}" class="pageBtn arrow">
           <img src="images/common/pager/ico_arrow_right.png" alt="Вперед">
         </a>
+        $else
+        <span class="pageBtn arrow disabled">
+          <img src="images/common/pager/ico_arrow_right_dis.png" alt="Вперед">
+        </span>
+        $endif
       </div>
       <div class="footerBanners">
         <div class="bannerWrapper">
@@ -414,5 +423,6 @@
         </div>
       </div>
     </footer>
+    <script src="js/script.js"></script>
   </body>
 </html>

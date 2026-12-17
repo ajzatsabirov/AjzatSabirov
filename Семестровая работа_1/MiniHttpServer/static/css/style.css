@@ -269,6 +269,8 @@ body {
     line-height: 1.2;
     cursor: pointer;
     transition: all 0.2s ease;
+    text-decoration: none;
+    color: #000;
 }
 
 .addConditionBtn:hover {
@@ -1160,4 +1162,9 @@ a.footerNavTitle {
     font-size: 14px;
     color: #333;
     margin-bottom: 20px;
+}
+
+.pageBtn.arrow.disabled {
+    pointer-events: none;
+    cursor: default;
 }

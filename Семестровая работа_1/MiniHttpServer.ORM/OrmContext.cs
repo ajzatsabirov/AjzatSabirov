@@ -5,7 +5,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Npgsql;
 
-
 /// <summary>
 /// Реализация IOrmContext для PostgreSQL.
 /// Внутри разделена на три приватных компонента:
@@ -83,6 +82,66 @@ public sealed class OrmContext : IOrmContext
         return await command.ExecuteNonQueryAsync(cancellationToken);
     }
 
+    public async Task<IReadOnlyList<T>> GetFilteredAsync<T>(
+        string tableName,
+        string? search,
+        string[]? colors,
+        string[]? types,
+        string[]? rarities,
+        CancellationToken cancellationToken = default)
+        where T : class, new()
+    {
+        var (sql, parameters) = QueryBuilder.SelectByName(tableName, search, colors, types, rarities);
+
+        await using var connection = new NpgsqlConnection(_connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = Prepare(sql, parameters, connection);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+
+        return RowMapper.MapAll<T>(reader);
+    }
+
+    public async Task<IReadOnlyList<T>> GetFilteredPagedAsync<T>(
+        string tableName,
+        string? search,
+        string[]? colors,
+        string[]? types,
+        string[]? rarities,
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken = default)
+        where T : class, new()
+    {
+        int offset = (page - 1) * pageSize;
+        var (sql, parameters) = QueryBuilder.SelectByNamePaged(
+            tableName, search, colors, types, rarities, pageSize, offset);
+
+        await using var connection = new NpgsqlConnection(_connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = Prepare(sql, parameters, connection);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+
+        return RowMapper.MapAll<T>(reader);
+    }
+
+    public async Task<int> CountFilteredAsync(
+        string tableName,
+        string? search,
+        string[]? colors,
+        string[]? types,
+        string[]? rarities,
+        CancellationToken cancellationToken = default)
+    {
+        var (sql, parameters) = QueryBuilder.CountByName(tableName, search, colors, types, rarities);
+
+        await using var connection = new NpgsqlConnection(_connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = Prepare(sql, parameters, connection);
+
+        var result = await command.ExecuteScalarAsync(cancellationToken);
+        return Convert.ToInt32(result);
+    }
+
     private static NpgsqlCommand Prepare(
         string sql,
         Dictionary<string, object?> parameters,
@@ -93,9 +152,93 @@ public sealed class OrmContext : IOrmContext
             command.Parameters.AddWithValue(name, value ?? DBNull.Value);
         return command;
     }
-    
+
     internal static class QueryBuilder
     {
+        private static string BuildSearchWhere(string? search, Dictionary<string, object?> parameters)
+        {
+            if (string.IsNullOrWhiteSpace(search))
+                return "";
+
+            parameters["@search"] = $"%{search}%";
+            return " WHERE (name ILIKE @search OR traits ILIKE @search OR effect ILIKE @search)";
+        }
+
+        private static void AppendFilterConditions(
+            string[]? colors, string[]? types, string[]? rarities,
+            StringBuilder sql, Dictionary<string, object?> parameters)
+        {
+            var conditions = new List<string>();
+
+            if (colors != null && colors.Length > 0)
+            {
+                conditions.Add("color::text = ANY(@colors)");
+                parameters["@colors"] = colors;
+            }
+
+            if (types != null && types.Length > 0)
+            {
+                conditions.Add("card_type::text = ANY(@types)");
+                parameters["@types"] = types;
+            }
+
+            if (rarities != null && rarities.Length > 0)
+            {
+                conditions.Add("rarity::text = ANY(@rarities)");
+                parameters["@rarities"] = rarities;
+            }
+
+            if (conditions.Count > 0)
+            {
+                if (sql.ToString().Contains("WHERE"))
+                {
+                    sql.Append(" AND ");
+                }
+                else
+                {
+                    sql.Append(" WHERE ");
+                }
+                sql.Append(string.Join(" AND ", conditions));
+            }
+        }
+
+        public static (string Sql, Dictionary<string, object?> Parameters) SelectByName(
+            string tableName, string? search, string[]? colors, string[]? types, string[]? rarities)
+        {
+            string safe = Naming.SafeIdentifier(tableName);
+            var parameters = new Dictionary<string, object?>();
+            var sql = new StringBuilder($"SELECT * FROM {safe}");
+            sql.Append(BuildSearchWhere(search, parameters));
+            AppendFilterConditions(colors, types, rarities, sql, parameters);
+            return (sql.ToString(), parameters);
+        }
+
+        public static (string Sql, Dictionary<string, object?> Parameters) SelectByNamePaged(
+            string tableName, string? search, string[]? colors, string[]? types, string[]? rarities,
+            int limit, int offset)
+        {
+            string safe = Naming.SafeIdentifier(tableName);
+            var parameters = new Dictionary<string, object?>();
+            var sql = new StringBuilder($"SELECT * FROM {safe}");
+            sql.Append(BuildSearchWhere(search, parameters));
+            AppendFilterConditions(colors, types, rarities, sql, parameters);
+            sql.Append(" LIMIT @limit OFFSET @offset");
+            parameters["@limit"] = limit;
+            parameters["@offset"] = offset;
+            return (sql.ToString(), parameters);
+        }
+
+        public static (string Sql, Dictionary<string, object?> Parameters) CountByName(
+            string tableName, string? search, string[]? colors, string[]? types, string[]? rarities)
+        {
+            string safe = Naming.SafeIdentifier(tableName);
+            var parameters = new Dictionary<string, object?>();
+            var sql = new StringBuilder($"SELECT COUNT(*) FROM {safe}");
+            sql.Append(BuildSearchWhere(search, parameters));
+            AppendFilterConditions(colors, types, rarities, sql, parameters);
+            return (sql.ToString(), parameters);
+        }
+
         public static (string Sql, Dictionary<string, object?> Parameters) SelectAll(
             string tableName)
         {
@@ -165,7 +308,7 @@ public sealed class OrmContext : IOrmContext
             return ($"DELETE FROM {safe} WHERE id = @Id", parameters);
         }
     }
-    
+
     internal static class RowMapper
     {
         public static IReadOnlyList<T> MapAll<T>(NpgsqlDataReader reader)
@@ -234,7 +377,7 @@ public sealed class OrmContext : IOrmContext
             return Convert.ChangeType(dbValue, underlying);
         }
     }
-    
+
     internal static class Naming
     {
         public static string SafeIdentifier(string identifier)
@@ -260,6 +403,7 @@ public sealed class OrmContext : IOrmContext
                     sb.Append('_');
                 sb.Append(char.ToLowerInvariant(c));
             }
+
             return sb.ToString();
         }
 
