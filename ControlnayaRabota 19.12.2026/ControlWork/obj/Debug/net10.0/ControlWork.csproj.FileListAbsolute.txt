@@ -1,0 +1,50 @@
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\bin\Debug\net10.0\ControlWork.exe
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\bin\Debug\net10.0\config.json
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\bin\Debug\net10.0\index.html
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\bin\Debug\net10.0\ControlWork.deps.json
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\bin\Debug\net10.0\ControlWork.runtimeconfig.json
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\bin\Debug\net10.0\ControlWork.dll
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\bin\Debug\net10.0\ControlWork.pdb
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\obj\Debug\net10.0\ControlWork.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\obj\Debug\net10.0\ControlWork.AssemblyInfoInputs.cache
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\obj\Debug\net10.0\ControlWork.AssemblyInfo.cs
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\obj\Debug\net10.0\ControlWork.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\obj\Debug\net10.0\ControlWork.dll
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\obj\Debug\net10.0\refint\ControlWork.dll
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\obj\Debug\net10.0\ControlWork.pdb
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\obj\Debug\net10.0\ControlWork.genruntimeconfig.cache
+C:\Users\Admin\Desktop\HomeWork1\ControlWork\ControlWork\obj\Debug\net10.0\ref\ControlWork.dll
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\bin\Debug\net10.0\ControlWork.exe
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\bin\Debug\net10.0\config.json
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\bin\Debug\net10.0\index.html
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\bin\Debug\net10.0\ControlWork.deps.json
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\bin\Debug\net10.0\ControlWork.runtimeconfig.json
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\bin\Debug\net10.0\ControlWork.dll
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\bin\Debug\net10.0\ControlWork.pdb
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\obj\Debug\net10.0\ControlWork.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\obj\Debug\net10.0\ControlWork.AssemblyInfoInputs.cache
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\obj\Debug\net10.0\ControlWork.AssemblyInfo.cs
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\obj\Debug\net10.0\ControlWork.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\obj\Debug\net10.0\ControlWork.sourcelink.json
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\obj\Debug\net10.0\ControlWork.dll
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\obj\Debug\net10.0\refint\ControlWork.dll
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\obj\Debug\net10.0\ControlWork.pdb
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\obj\Debug\net10.0\ControlWork.genruntimeconfig.cache
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota\ControlWork\obj\Debug\net10.0\ref\ControlWork.dll
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\bin\Debug\net10.0\ControlWork.exe
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\bin\Debug\net10.0\config.json
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\bin\Debug\net10.0\index.html
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\bin\Debug\net10.0\ControlWork.deps.json
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\bin\Debug\net10.0\ControlWork.runtimeconfig.json
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\bin\Debug\net10.0\ControlWork.dll
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\bin\Debug\net10.0\ControlWork.pdb
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\obj\Debug\net10.0\ControlWork.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\obj\Debug\net10.0\ControlWork.AssemblyInfoInputs.cache
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\obj\Debug\net10.0\ControlWork.AssemblyInfo.cs
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\obj\Debug\net10.0\ControlWork.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\obj\Debug\net10.0\ControlWork.sourcelink.json
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\obj\Debug\net10.0\ControlWork.dll
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\obj\Debug\net10.0\refint\ControlWork.dll
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\obj\Debug\net10.0\ControlWork.pdb
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\obj\Debug\net10.0\ControlWork.genruntimeconfig.cache
+C:\Users\Admin\Desktop\Новая папка (3)\AjzatSabirov\ControlnayaRabota 19.12.2026\ControlWork\obj\Debug\net10.0\ref\ControlWork.dll

@@ -1,6 +1,0 @@
-{
-  "FilePath": "C:\\temp\\test_3gb.bin",
-  "OutPath": "C:\\temp\\received.bin",
-  "Port": 9000,
-  "ChunkSize": 20971520
-}

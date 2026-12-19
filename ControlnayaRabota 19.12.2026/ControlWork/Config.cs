@@ -28,8 +28,13 @@ internal static class Config
         var data = JsonSerializer.Deserialize<ConfigData>(json, options)
                    ?? throw new Exception("Не удалось прочитать config.json");
 
-        FilePath = data.FilePath;
-        OutPath = data.OutPath;
+        FilePath = Path.IsPathRooted(data.FilePath)
+            ? data.FilePath
+            : Path.Combine(AppContext.BaseDirectory, data.FilePath);
+
+        OutPath = Path.IsPathRooted(data.OutPath)
+            ? data.OutPath
+            : Path.Combine(AppContext.BaseDirectory, data.OutPath);
         Port = data.Port;
         ChunkSize = data.ChunkSize;
     }

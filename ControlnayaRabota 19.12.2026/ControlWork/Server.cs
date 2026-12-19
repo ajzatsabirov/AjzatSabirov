@@ -12,6 +12,15 @@ internal static class Server
     {
         var listener = new TcpListener(IPAddress.Loopback, Config.Port);
         listener.Start();
+        if (!File.Exists(Config.FilePath))
+        {
+            Console.WriteLine($"Файл {Config.FilePath} не найден, создаю тестовый 3 ГБ...");
+            using (var createFs = new FileStream(Config.FilePath, FileMode.Create, FileAccess.Write))
+            {
+                createFs.SetLength(3L * 1024 * 1024 * 1024);
+            }
+            Console.WriteLine("Тестовый файл создан.");
+        }
         Console.WriteLine($"Сервер слушает порт {Config.Port}, жду подключения клиента...");
 
         using TcpClient client = listener.AcceptTcpClient();

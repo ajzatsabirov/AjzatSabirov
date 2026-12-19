@@ -1,0 +1,6 @@
+{
+  "FilePath": "test_3gb.bin",
+  "OutPath": "received.bin",
+  "Port": 9000,
+  "ChunkSize": 20971520
+}
